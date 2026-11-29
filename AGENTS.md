@@ -198,7 +198,10 @@ PHPStanは配列の形に書いていないキーを許すので、後の段階�
   番号の規則とリリースの手順は `docs/development.md` の「バージョン番号」。
 - mainへのpushで「Calendar checks」が通ると、GitHub Actionsがプラグインをステージングに自動でデプロイする。
   mainへのpushはステージングの変更を伴う。
-- `Version` と同じ番号の `v*` タグをpushすると、配布ZIPをGitHub Releasesに添付する。
+- ステージングへのデプロイが通ると、同じワークフローが `v<Version>` のタグを探す。
+  なければ、そのコミットにタグを付け、デプロイしたZIPをGitHub Releasesに公開する。
+  タグは手で付けない。
+  mainで `Version` を上げるpushは、リリースの公開を伴う。
   リリースノートは `CHANGELOG.md` のそのバージョンの節（`scripts/release-notes.mjs`）。
   本番への自動デプロイはない。
 - デプロイ、予定の登録、復旧の手順は `docs/operations.md`。

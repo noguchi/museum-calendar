@@ -116,7 +116,7 @@ Git対象外の `.local/site/theme/otani-museum2026/` にテーマのコピー�
 - CIはPRとpushで、wp-envなしの `check:php` を先に実行します。
   通ると、別のジョブで `check:wp`、`check:audit`、`package` を実行します。
   mainへのpushで検証が通ると[ステージングへデプロイ](operations.md#ステージングへのデプロイ)します。
-  プラグインのVersionと一致するタグ（`v<Version>`）をpushすると、配布ZIPがGitHub Releasesに付きます。
+  デプロイが通り、プラグインのVersionのタグ（`v<Version>`）がまだなければ、タグを付けて配布ZIPをGitHub Releasesに公開します。
   本番は手動で切り替えます。
 
 ## バージョン番号
@@ -139,10 +139,11 @@ Git対象外の `.local/site/theme/otani-museum2026/` にテーマのコピー�
 2. プラグインヘッダーの `Version` を上げる。
    定数 `MUSEUM_CALENDAR_VERSION` はヘッダーを読んで決まるので、書き換える場所はここだけ。
    `CHANGELOG.md` にそのバージョンの節があることは、単体テスト `VersionTest` がチェックする。
-3. mainに入れ、CIとステージングへのデプロイが通ることを確かめる。
-4. `v<Version>` のタグをpushする。
-   GitHub Releasesに配布ZIPが付く。
-5. 本番は手動で更新する（[運用](operations.md)）。
+3. 1と2だけのコミットをmainにpushする。
+   CIとステージングへのデプロイが通ると、GitHub Actionsが `v<Version>` のタグを付け、デプロイしたZIPをGitHub Releasesに公開する。
+   タグは手で付けない。
+4. 本番は手動で更新する（[運用](operations.md)）。
 
+`Version` を上げるpushがそのまま公開になるので、変更そのものは先にmainへ入れ、ステージングで確かめておきます。
 リリースの間、mainは直前のバージョン番号のままにします。
 ステージングのバージョンの表示は、公開済みのバージョンと同じになります。

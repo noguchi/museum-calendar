@@ -39,3 +39,52 @@ jobs:
           STAGING_URL: ${{ vars.STAGING_URL }}
           STAGING_WP_USER: ${{ secrets.STAGING_WP_USER }}
           STAGING_WP_PASSWORD: ${{ secrets.STAGING_WP_PASSWORD }}
+  # プラグインヘッダーの Version のタグがまだなければ、ステージングで確かめたZIPをそのままリリースする。
+  release:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - name: Read plugin version and look for its tag
+        id: version
+        run: |
+          version="$(sed -n 's/^ \* Version:[[:space:]]*\([0-9][0-9.]*\).*/\1/p' plugins/museum-calendar/museum-calendar.php)"
+          if ! printf '%s' "${version}" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Plugin header has no x.y.z Version."
+            exit 1
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          if [ -n "$(git ls-remote --tags origin "refs/tags/v${version}")" ]; then
+            echo "released=true" >> "${GITHUB_OUTPUT}"
+            echo "v${version} is already released."
+          else
+            echo "released=false" >> "${GITHUB_OUTPUT}"
+          fi
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.released == 'false'
+        with:
+          node-version-file: .node-version
+      - name: Extract release notes from CHANGELOG.md
+        if: steps.version.outputs.released == 'false'
+        run: node scripts/release-notes.mjs "${{ steps.version.outputs.version }}" > "${RUNNER_TEMP}/release-notes.md"
+      - uses: actions/download-artifact@v8
+        if: steps.version.outputs.released == 'false'
+        with:
+          name: museum-calendar-zip
+          path: dist
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Tag and publish GitHub Release
+        if: steps.version.outputs.released == 'false'
+        run: |
+          gh release create "v${{ steps.version.outputs.version }}" "dist/museum-calendar-${{ steps.version.outputs.version }}.zip" \
+            --target "${HEAD_SHA}" --title "v${{ steps.version.outputs.version }}" --notes-file "${RUNNER_TEMP}/release-notes.md"
