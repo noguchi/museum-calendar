@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "core": "https://downloads.wordpress.org/release/wordpress-7.1.4.zip",
+  "phpVersion": "8.5",
+  "mariadbVersion": "10.11",
+  "port": 8888,
+  "testsEnvironment": false,
+  "plugins": ["./plugins/museum-calendar", "./dev/calendar-stub"],
+  "mappings": { "workspace": "." },
+  "config": {
+    "WP_DEBUG": true,
+    "WP_DEBUG_LOG": true,
+    "WP_DEBUG_DISPLAY": false,
+    "WP_ENVIRONMENT_TYPE": "development",
+    "MUSEUM_CALENDAR_STUB_ICS": "dev/calendar-copy/calendar.ics",
+    "WP_AUTO_UPDATE_CORE": false,
+    "AUTOMATIC_UPDATER_DISABLED": true
+  }
+}

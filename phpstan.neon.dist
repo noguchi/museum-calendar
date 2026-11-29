@@ -1,0 +1,16 @@
+includes:
+  - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+  level: 9
+  paths:
+    - plugins/museum-calendar/src
+  bootstrapFiles:
+    - plugins/museum-calendar/vendor/autoload.php
+  # museum-calendar.php で定義する MUSEUM_CALENDAR_VERSION を解決するため。WP_DEBUG などは phpstan-wordpress が定義する。
+  scanFiles:
+    - plugins/museum-calendar/museum-calendar.php
+  tmpDir: .cache/phpstan
+  # sabre/vobject のコンポーネントは、プロパティと子のコンポーネントを動的なプロパティ（$event->DTSTART など）で返す。
+  universalObjectCratesClasses:
+    - Sabre\VObject\Component
