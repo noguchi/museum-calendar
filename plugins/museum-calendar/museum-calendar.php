@@ -3,7 +3,7 @@
  * Plugin Name: Museum Calendar for WordPress
  * Plugin URI: https://github.com/noguchi/museum-calendar
  * Description: Googleカレンダーの予定をiCal形式の非公開URL（または公開URL）から取得し、日本時間の月間カレンダーと本日の予定を表示します。
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 7.1.4
  * Requires PHP: 8.5.12
  * License: GPL-2.0-or-later
@@ -17,7 +17,8 @@ use MuseumCalendar\Ics\FeedRepository;
 if (!defined('ABSPATH')) {
     exit;
 }
-define('MUSEUM_CALENDAR_VERSION', '1.0.0');
+// バージョンを書くのは上のヘッダーの Version だけ。
+define('MUSEUM_CALENDAR_VERSION', get_file_data(__FILE__, ['Version' => 'Version'])['Version']);
 if (!is_readable(__DIR__ . '/vendor/autoload.php')) {
     add_action('admin_notices', static function (): void {
         if (current_user_can('manage_options')) {

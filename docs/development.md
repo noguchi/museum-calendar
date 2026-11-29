@@ -136,7 +136,9 @@ Git対象外の `.local/site/theme/otani-museum2026/` にテーマのコピー�
    読み手はサイト管理者とWebデザイナーで、節は「変わること」と、あれば「更新時にやること」。
    この節がGitHub Releasesのリリースノートになる。
    `node scripts/release-notes.mjs <バージョン>` で取り出した内容を確かめられる。
-2. プラグインヘッダーの `Version` と定数 `MUSEUM_CALENDAR_VERSION` を上げる（一致は単体テスト `VersionTest` がチェックする）。
+2. プラグインヘッダーの `Version` を上げる。
+   定数 `MUSEUM_CALENDAR_VERSION` はヘッダーを読んで決まるので、書き換える場所はここだけ。
+   `CHANGELOG.md` にそのバージョンの節があることは、単体テスト `VersionTest` がチェックする。
 3. mainに入れ、CIとステージングへのデプロイが通ることを確かめる。
 4. `v<Version>` のタグをpushする。
    GitHub Releasesに配布ZIPが付く。

@@ -192,7 +192,8 @@ PHPStanは配列の形に書いていないキーを許すので、後の段階�
 
 ## バージョンとデプロイ
 
-- バージョンを書くのはプラグインヘッダーの `Version`（基準）と定数 `MUSEUM_CALENDAR_VERSION` の2か所だけ。
+- バージョンを書くのはプラグインヘッダーの `Version` だけ。
+  定数 `MUSEUM_CALENDAR_VERSION` は、`museum-calendar.php` がヘッダーを読んで定義する。
   上げるときは `CHANGELOG.md` にそのバージョンの節も書く。
   番号の規則とリリースの手順は `docs/development.md` の「バージョン番号」。
 - mainへのpushで「Calendar checks」が通ると、GitHub Actionsがプラグインをステージングに自動でデプロイする。
