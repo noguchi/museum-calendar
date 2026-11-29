@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MuseumCalendar\Calendar;
 
 /**
- * 予定の配列の最初の段の形。後の段は、この形にキーを足す（ClassifiedEvent、LabeledEvent）。
+ * 予定の配列の最初の段階の形。後の段階は、この形にキーを足す（ClassifiedEvent、LabeledEvent）。
  *
  * `start` と `end` は、予定のうちその日に入る部分を H:i で表す。終日の予定では両方とも ''、終了時刻のない予定では `end` が ''。
  * `description` はプレーンテキストで、説明欄がなければ ''。`url` は http か https のURLで、なければ ''。

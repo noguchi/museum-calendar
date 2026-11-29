@@ -1,4 +1,4 @@
-// 実サイトのトップページの写しをステージングに置くための2つのZIPを作る。テーマのZIPと、有効化するとページを設定するプラグインのZIP。
+// 実サイトのトップページのコピーをステージングに置くための2つのZIPを作る。テーマのZIPと、有効化するとページを設定するプラグインのZIP。
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -30,7 +30,7 @@ cpSync(path.join(root, 'scripts/site-seed.php'), path.join(plugin, 'site-seed.ph
 writeFileSync(path.join(plugin, 'museum-calendar-site-seed.php'), `<?php
 /**
  * Plugin Name: Museum Calendar Site Seed
- * Description: ステージング用。有効化すると実サイトのトップページの写しのテーマとページを設定する。作成後は無効化してよい。
+ * Description: ステージング用。有効化すると実サイトのトップページを再現するテーマとページを設定する。作成後は無効化してよい。
  * Version: 1.0.0
  */
 if (!defined('ABSPATH')) {

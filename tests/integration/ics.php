@@ -117,7 +117,7 @@ try {
     Settings::page();
     $adminHtml = ob_get_clean();
     $check(str_contains($adminHtml, '<input type="text" id="museum-calendar-url" name="url" value="' . esc_attr($url) . '" class="large-text code" spellcheck="false"'), '設定の入力欄は、保存した公開URLを入れた通常のテキスト欄。');
-    $check(str_contains($adminHtml, '<p id="museum-calendar-version">バージョン：' . MUSEUM_CALENDAR_VERSION . '</p>'), '設定画面にプラグインの版を出す。');
+    $check(str_contains($adminHtml, '<p id="museum-calendar-version">バージョン：' . MUSEUM_CALENDAR_VERSION . '</p>'), '設定画面にプラグインのバージョンを出す。');
     $check(str_contains($adminHtml, '<p id="museum-calendar-connection">登録状況：公開URLを登録済み</p>') && str_contains($adminHtml, '空にして保存すると、接続を解除して取得済みの予定を消します。'), '設定画面は公開URLを登録済みと表示し、空にして保存すると接続を解除すると案内する。');
     $check(str_contains($adminHtml, '_wpnonce') && preg_match('#<p>最終取得：\d{4}/\d{2}/\d{2} \d{2}:\d{2}</p>#', $adminHtml) === 1 && !str_contains($adminHtml, '取得失敗：'), '管理画面のフォームと取得状況がある。');
 

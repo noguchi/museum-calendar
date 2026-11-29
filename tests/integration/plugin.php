@@ -16,7 +16,7 @@ $check = require __DIR__ . '/checks.php';
 $previousFeed = get_option(FeedRepository::CACHE, null);
 $previousCalendar = get_option(Settings::OPTION, null);
 delete_option(Settings::OPTION);
-// 予定の種類の表の節より前の検査は、表を一度も保存していないサイトと同じく、オプションのない状態で実行する。
+// 予定の種類の表の節より前のチェックは、表を一度も保存していないサイトと同じく、オプションのない状態で実行する。
 $previousKinds = get_option(Settings::KINDS_OPTION, null);
 delete_option(Settings::KINDS_OPTION);
 $previousLock = get_option(FeedRepository::LOCK, null);
@@ -113,10 +113,10 @@ try {
         $state['attempted_at'] = 0;
         update_option(FeedRepository::CACHE, $state, false);
         do_action('museum_calendar_refresh_feed');
-        $check(get_option(FeedRepository::CACHE)['body'] === $originalIcs && get_option(FeedRepository::CACHE)['error'] !== '', '検査に失敗した本文は保存しない。');
-        $check($table(do_shortcode('[museum_calendar]')) === $table($good), '検査に失敗した本文を取得しても、同じリクエストの表示は前の本文の予定を出す。');
+        $check(get_option(FeedRepository::CACHE)['body'] === $originalIcs && get_option(FeedRepository::CACHE)['error'] !== '', 'チェックに失敗した本文は保存しない。');
+        $check($table(do_shortcode('[museum_calendar]')) === $table($good), 'チェックに失敗した本文を取得しても、同じリクエストの表示は前の本文の予定を出す。');
         $nextRequest();
-        $check($table(do_shortcode('[museum_calendar]')) === $table($good), '検査に失敗した本文を取得した後のリクエストも、前の本文の予定を出す。');
+        $check($table(do_shortcode('[museum_calendar]')) === $table($good), 'チェックに失敗した本文を取得した後のリクエストも、前の本文の予定を出す。');
     } finally {
         $sampleIcs = $originalIcs;
         FeedRepository::refresh(true);

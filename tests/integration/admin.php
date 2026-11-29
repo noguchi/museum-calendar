@@ -168,7 +168,7 @@ try {
     $forged = $request('/wp-admin/admin-post.php', ['action' => 'museum_calendar_save_kinds', 'reset' => '1']);
     $check($forged['status'] === 403 && count($column($open(), 'title')) === 12, '予定の種類の保存は nonce のない送信を 403 で拒否し、表を変えない。');
 
-    // 色の選択は画面のスクリプトが文字の入力欄に写す。送るのは文字の入力欄の値。
+    // 色の選択は画面のスクリプトが文字の入力欄にコピーする。送るのは文字の入力欄の値。
     $response = $submit('museum_calendar_save_kinds', [$field(3, 'color') => '#1f3a93', $field(0, 'color') => '', $field(9, 'title') => '説明付きの催し', $field(9, 'kind') => 'event', $field(9, 'color') => ' #2F6F4F ']);
     $page = $open($response['location']);
     $check($kindsNotice($page, 'success') === '予定の種類を保存しました。', '色を変えた表を保存できる。');

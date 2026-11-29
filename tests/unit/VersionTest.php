@@ -12,7 +12,7 @@ final class VersionTest extends TestCase
     {
         preg_match("/define\('MUSEUM_CALENDAR_VERSION', '([^']*)'\);/", self::source(), $constant);
 
-        self::assertSame(self::headerVersion(), $constant[1] ?? null, 'プラグインヘッダーのVersionと定数 MUSEUM_CALENDAR_VERSION の版が一致する');
+        self::assertSame(self::headerVersion(), $constant[1] ?? null, 'プラグインヘッダーのVersionと定数 MUSEUM_CALENDAR_VERSION のバージョンが一致する');
     }
 
     public function testChangelogHasSectionForPluginHeaderVersion(): void

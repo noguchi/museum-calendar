@@ -14,7 +14,7 @@ const noHorizontalScroll = async (page) => {
   expect(overflow, 'ページが横に溢れない').toBe(false);
 };
 
-// 画面の幅と溢れを確かめるテストは、同じ検査をパソコンとスマホの幅で繰り返す。
+// 画面の幅と溢れを確かめるテストは、同じチェックをパソコンとスマホの幅で繰り返す。
 const widths = [
   { name: 'desktop', viewport: devices['Desktop Chrome'].viewport },
   { name: 'mobile', viewport: devices['Pixel 7'].viewport },

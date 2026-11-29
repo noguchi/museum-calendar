@@ -1,4 +1,4 @@
-// CHANGELOG.md から指定した版の節の本文を取り出し、GitHub Releasesのリリースノートとして標準出力に書く。
+// CHANGELOG.md から指定したバージョンの節の本文を取り出し、GitHub Releasesのリリースノートとして標準出力に書く。
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 

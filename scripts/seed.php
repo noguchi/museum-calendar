@@ -17,10 +17,10 @@ if (defined('MUSEUM_CALENDAR_TEST_FIXTURES') && MUSEUM_CALENDAR_TEST_FIXTURES) {
     \MuseumCalendar\Ics\FeedRepository::clear();
     \MuseumCalendar\Ics\FeedRepository::refresh(true);
 } elseif (\MuseumCalendar\Admin\Settings::calendar() === null) {
-    // dev/calendar-stub が、このカレンダーの取得に対してコミット済みのサンプルカレンダーの写しを返す。
+    // dev/calendar-stub が、このカレンダーの取得に対してコミット済みのサンプルカレンダーのコピーを返す。
     update_option(\MuseumCalendar\Admin\Settings::OPTION, 'https://calendar.google.com/calendar/ical/museum-dev-copy%40group.calendar.google.com/public/basic.ics', false);
     \MuseumCalendar\Ics\FeedRepository::refresh(true);
-    WP_CLI::log('サンプルカレンダーの写し（dev/calendar-copy/calendar.ics）を登録しました。');
+    WP_CLI::log('サンプルカレンダーのコピー（dev/calendar-copy/calendar.ics）を登録しました。');
 }
 
 $page = get_page_by_path('calendar-demo', OBJECT, 'page');

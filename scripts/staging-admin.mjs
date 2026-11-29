@@ -1,4 +1,4 @@
-// 配備のスクリプトのために、ステージングのWordPressの管理画面にログインする。ログイン情報は環境変数から読み、出力しない。
+// デプロイのスクリプトのために、ステージングのWordPressの管理画面にログインする。ログイン情報は環境変数から読み、出力しない。
 import { chromium } from '@playwright/test';
 
 export async function withStagingAdmin(task) {

@@ -98,7 +98,7 @@ final class FeedRepository
                     throw new FeedException(FeedError::FetchFailed);
                 }
                 $body = wp_remote_retrieve_body($response);
-                // 最後に取得できた正常なデータを置き換える前に、当月を展開して検査する。
+                // 最後に取得できた正常なデータを置き換える前に、当月を展開して検証する。
                 (new Parser())->forMonth($body, new Month((string) wp_date('Y-m', null, new \DateTimeZone('Asia/Tokyo'))));
                 $state['body'] = $body;
                 $state['fetched_at'] = time();

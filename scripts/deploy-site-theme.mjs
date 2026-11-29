@@ -1,4 +1,4 @@
-// 実サイトのトップページの写しのテーマをステージングのWordPressにアップロードし、ステージングがそのテーマを配信していることを確かめる。
+// 実サイトのトップページを再現するテーマのコピーをステージングのWordPressにアップロードし、ステージングがそのテーマを配信していることを確かめる。
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

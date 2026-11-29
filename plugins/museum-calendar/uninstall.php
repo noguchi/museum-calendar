@@ -9,7 +9,7 @@ if (!defined('WP_UNINSTALL_PLUGIN')) {
     exit;
 }
 
-// vendor がなくても削除できるように、オプション名を直接書く。統合テストが Settings と FeedRepository の定数と一致することを検査する。
+// vendor がなくても削除できるように、オプション名を直接書く。統合テストが Settings と FeedRepository の定数と一致することをチェックする。
 foreach ([
     'museum_calendar_url',
     'museum_calendar_kinds',

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace MuseumCalendar\Calendar;
 
 /**
- * 予定に種類を付けた段の形。Event に `kind` と `color` を足したもの。
+ * 予定に種類を付けた段階の形。Event に `kind` と `color` を足したもの。
  * PHPStanは配列の形にキーを足す書き方を持たないので、Event のキーを並べ直している。
  * Status は1日の開館状況。color と label_lang はその予定の値で、なければ ''。hours は時刻付きの open の予定の時刻で、それ以外は ''。
  *

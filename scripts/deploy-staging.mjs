@@ -23,7 +23,7 @@ await withStagingAdmin(async ({ site, page, check }) => {
   await page.goto(`${site}/wp-admin/plugins.php`);
   const row = page.locator(plugin);
   check(await row.count() === 1, 'プラグインが導入されている');
-  check(new RegExp(`\\b${version.replaceAll('.', '\\.')}\\b`).test(await row.innerText()), `導入したプラグインの版が ${version}`);
+  check(new RegExp(`\\b${version.replaceAll('.', '\\.')}\\b`).test(await row.innerText()), `導入したプラグインのバージョンが ${version}`);
   if (!(await row.getAttribute('class')).split(' ').includes('active')) {
     await row.locator('span.activate a').click();
     await page.waitForLoadState('load');

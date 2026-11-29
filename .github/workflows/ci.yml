@@ -1,7 +1,7 @@
 name: Calendar checks
 on:
   push:
-    # RenovateのブランチはPRで検査する。
+    # RenovateのブランチはPRでチェックする。
     branches-ignore: ['renovate/**']
   pull_request:
   workflow_dispatch:

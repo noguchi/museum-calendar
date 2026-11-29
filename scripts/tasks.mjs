@@ -175,7 +175,7 @@ try {
     case 'check:php': checkPhp(); break;
     case 'check:wp': checkWp(); break;
     case 'check':
-      // wp-envなしで済む検査を先に実行し、構文や単体テストの失敗をWordPressの起動前に知らせる。
+      // wp-envなしで済むチェックを先に実行し、構文や単体テストの失敗をWordPressの起動前に知らせる。
       checkPhp();
       checkWp();
       break;
